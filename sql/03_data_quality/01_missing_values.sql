@@ -1,11 +1,32 @@
--- Result: 259,415 rows; user_id is missing in 7,677 (~3%).
--- No missing values in energy_kwh, fee, total_duration, charging_time.
--- Decision: keep all rows; exclude missing user_id only from user-level analysis.
-SELECT
-    COUNT(*) AS total_rows,
-    COUNT(*) FILTER (WHERE energy_kwh IS NULL) AS missing_energy,
-    COUNT(*) FILTER (WHERE fee IS NULL) AS missing_fee,
-    COUNT(*) FILTER (WHERE total_duration IS NULL) AS missing_total_duration,
-    COUNT(*) FILTER (WHERE charging_time IS NULL) AS missing_charging_time,
-    COUNT(*) FILTER (WHERE user_id IS NULL) AS missing_user_id
-FROM raw.charging_sessions;
+SELECT 'station_name' AS column_name,
+     COUNT(*) FILTER (WHERE NULLIF(BTRIM(station_name), '') IS NULL) AS missing_rows
+FROM raw.charging_sessions
+UNION ALL
+SELECT 'start_date',
+     COUNT(*) FILTER (WHERE NULLIF(BTRIM(start_date), '') IS NULL)
+FROM raw.charging_sessions
+UNION ALL
+SELECT 'end_date',
+     COUNT(*) FILTER (WHERE NULLIF(BTRIM(end_date), '') IS NULL)
+FROM raw.charging_sessions
+UNION ALL
+SELECT 'total_duration',
+     COUNT(*) FILTER (WHERE NULLIF(BTRIM(total_duration), '') IS NULL)
+FROM raw.charging_sessions
+UNION ALL
+SELECT 'charging_time',
+     COUNT(*) FILTER (WHERE NULLIF(BTRIM(charging_time), '') IS NULL)
+FROM raw.charging_sessions
+UNION ALL
+SELECT 'energy_kwh',
+     COUNT(*) FILTER (WHERE NULLIF(BTRIM(energy_kwh), '') IS NULL)
+FROM raw.charging_sessions
+UNION ALL
+SELECT 'fee',
+     COUNT(*) FILTER (WHERE NULLIF(BTRIM(fee), '') IS NULL)
+FROM raw.charging_sessions
+UNION ALL
+SELECT 'user_id',
+     COUNT(*) FILTER (WHERE NULLIF(BTRIM(user_id), '') IS NULL)
+FROM raw.charging_sessions
+ORDER BY missing_rows DESC;
