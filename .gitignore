@@ -1,0 +1,10 @@
+# Data files (too large for GitHub)
+data/
+
+# Credentials and local environment
+.env
+.venv/
+
+# Generated files
+__pycache__/
+.DS_Store
