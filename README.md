@@ -1,4 +1,4 @@
-# EV Charging Intelligence
+# Palo Alto EV Charging Analysis
 
 An end-to-end data analytics project exploring public EV charging sessions in Palo Alto, California, from July 2011 to December 2020. The project uses PostgreSQL for data preparation and business analysis, and Power BI for interactive visualization.
 
