@@ -38,6 +38,10 @@ Key data preparation steps:
 - Standardized station names.
 - Performed missing-value and data-quality checks.
 
+## SQL Methodology
+
+The SQL workflow, analytical techniques, data quality checks, transformation decisions, and performance considerations are documented in the [SQL Methodology](documentation/SQL_METHODOLOGY.md).
+
 ## Power BI Dashboard
 
 The interactive Power BI dashboard presents the analysis across four pages.
