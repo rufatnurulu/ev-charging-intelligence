@@ -20,3 +20,6 @@ SELECT TRIM(station_name) AS station_name, port_number, port_type, plug_type, ma
        fee::numeric AS fee,
        user_id, ended_by
 FROM deduplicated;
+
+-- Fix inconsistent station names (e.g. "BRYANT # 1" vs "BRYANT #1")
+UPDATE staging.charging_sessions SET station_name = REPLACE(station_name, '# ', '#');
