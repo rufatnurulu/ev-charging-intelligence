@@ -103,6 +103,44 @@ The analysis also checked repeated event IDs separately from exact duplicate row
 
 Missing user IDs were retained in the cleaned dataset because they do not invalidate session-level analysis. User-level analysis excludes records without a user ID where necessary.
 
+
+### Session Duration Quality Check
+
+Session duration was examined as part of the data quality assessment to
+identify unusually long charging sessions.
+
+A 24-hour threshold was applied to flag sessions that may distort
+downstream analytical results. This is an analytical eligibility rule,
+not a deletion rule.
+
+The check is implemented in:
+
+`sql/03_data_quality/02_session_duration_check.sql`
+
+The SQL check performs two tasks:
+
+- Calculates the number of cleaned sessions exceeding 24 hours and 100 hours.
+- Returns the individual records exceeding the 24-hour threshold for inspection.
+
+The validation produced the following results:
+
+| Metric | Result |
+|---|---:|
+| Cleaned staging records | 259,411 |
+| Missing duration values | 0 |
+| Sessions exceeding 24 hours | 22 |
+| Sessions exceeding 100 hours | 4 |
+| Eligible sessions | 259,389 |
+
+The four sessions exceeding 100 hours are included within the 22 sessions
+exceeding 24 hours.
+
+All 259,411 cleaned records remain in `staging.charging_sessions`.
+The 22 flagged records are retained for traceability but excluded from
+the analytical views used by the Power BI dashboard.
+
+The `is_over_24h` flag in the analytical modeling layer provides a
+consistent way to identify these records in downstream analysis.
 ---
 
 ## 6. Data Cleaning and Transformation
