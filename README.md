@@ -108,3 +108,26 @@ ev-charging-intelligence/
 ├── sql/
 └── README.md
 ```
+
+## Session Eligibility and the 24-Hour Rule
+
+The source dataset contains 259,415 raw records. After removing 4 exact duplicate records, 259,411 cleaned records remain in the staging table.
+
+Sessions longer than 24 hours are flagged by the data model and excluded from the analytical views used by the Power BI dashboard. These records are not deleted from the cleaned staging table.
+
+| Data treatment | Sessions |
+|---|---:|
+| Raw records | 259,415 |
+| Exact duplicate records removed | 4 |
+| Cleaned staging records | 259,411 |
+| Sessions longer than 24 hours excluded from dashboard analysis | 22 |
+| Of those, sessions longer than 100 hours | 4 |
+| Sessions eligible for dashboard analysis | **259,389** |
+
+The 4 sessions longer than 100 hours are included within the 22 sessions longer than 24 hours; they are not an additional group.
+
+The Power BI Executive Overview obtains its Total Sessions KPI from `analytics.kpi_summary`. The dashboard analysis uses the 24-hour eligibility rule, so its eligible-session base is 259,389 rather than the full 259,411 cleaned staging records.
+
+The Station Performance page has an additional visual-level filter: stations with fewer than 100 sessions are excluded from the displayed table. This is a station-display filter and is separate from the 24-hour session rule.
+
+The Idle Fee Analysis page reports that a 30-minute grace-period scenario affects 52,907 sessions (20.4%) and targets approximately 87,000 excess idle hours. These are potential operational impacts, not revenue forecasts.

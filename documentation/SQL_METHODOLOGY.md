@@ -266,3 +266,18 @@ Separating these analytical views from dashboard presentation keeps the calculat
 - The dataset ends in December 2020 and does not represent current charging demand.
 
 All business recommendations should therefore be interpreted in the context of these limitations.
+
+## Sessions Longer Than 24 Hours
+
+The raw dataset contains 259,415 records. After removing 4 exact duplicate records, 259,411 records remain in `staging.charging_sessions`.
+
+The modeling layer flags sessions whose `total_duration` exceeds `INTERVAL '24 hours'`. There are 22 such sessions, including 4 sessions longer than 100 hours. They remain in the cleaned staging table for traceability but are excluded from the analytical views used by the Power BI dashboard.
+
+Therefore:
+- Cleaned staging records: 259,411
+- Sessions longer than 24 hours excluded from dashboard analysis: 22
+- Eligible sessions used for dashboard analysis: 259,389
+
+The Power BI Executive Overview reads its Total Sessions KPI from `analytics.kpi_summary`. The Station Performance page also applies a separate visual-level filter that hides stations with fewer than 100 sessions. That filter affects only the displayed station table, not the overall session eligibility count.
+
+The Idle Fee Analysis page presents the 30-minute grace-period scenario as 52,907 affected sessions (20.4%) and approximately 87,000 excess idle hours. These figures describe a potential operational scenario and are not a revenue forecast.
